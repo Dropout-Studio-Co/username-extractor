@@ -108,9 +108,9 @@
 			class="text-label text-foreground flex min-h-11 flex-1 cursor-pointer flex-col gap-1 ps-3"
 		>
 			<span>{label}</span>
-			{#if description}<span id={descriptionId} class={cn(helperBase, "text-muted-foreground")}
-					>{description}</span
-				>{/if}
+			{#if description}<span id={descriptionId} class={cn(helperBase, "text-muted-foreground")}>
+					{description}
+				</span>{/if}
 		</label>
 	</div>
 {:else}{@render checkboxInput()}{/if}

@@ -4,11 +4,11 @@
 	"mode": "full",
 	"sourceRepository": "https://github.com/beyourahi/dropout-design-system.git",
 	"dsVersion": "3.6.3",
-	"canonicalCommit": "30ad7285eaaf71e77cac15e24b48b13630979954",
+	"canonicalCommit": "89fd70858abde05557cccc42e6be7eced60cbac2",
 	"sourceSubtree": "src/lib",
 	"destination": "src/lib/ds",
 	"fileCount": 261,
-	"treeSha256": "748b72a90ea82fc61d269fbfa9704a551ba02865afb56370043baeec8845eea7",
+	"treeSha256": "7a5292e8f9e6911078388d5a9e94beb46efd2168ce6871d5c981395c372e6fb5",
 	"files": [
 		{
 			"path": "adapters/biometric.ts",
@@ -428,7 +428,7 @@
 		{
 			"path": "ui/Checkbox.svelte",
 			"bytes": 4495,
-			"sha256": "f6697815cc80171b19c5de2e29e66afca0071bb8fb5ee38482666ae24e2224f8"
+			"sha256": "0cd6d158d862081b11c93a9cfe54df83e898f6a9e650f82ed6c00beb5fde0f07"
 		},
 		{
 			"path": "ui/checkbox/checkbox.svelte",
@@ -597,8 +597,8 @@
 		},
 		{
 			"path": "ui/Dialog.svelte",
-			"bytes": 2728,
-			"sha256": "f66efaa02f5bb229fa53421f6a42b7c44e81a671f76d524d2acd51e15c78cbd7"
+			"bytes": 2749,
+			"sha256": "c93deadb9c0c96832792bdc514613e24c194e799aca659fc3e9be8cb80638f7a"
 		},
 		{
 			"path": "ui/dialog/dialog-close.svelte",
@@ -817,8 +817,8 @@
 		},
 		{
 			"path": "ui/Field.svelte",
-			"bytes": 2381,
-			"sha256": "9a2c257476121106ed51a9fa509295e32e7cda682167c5989d2722449e405ae5"
+			"bytes": 2383,
+			"sha256": "45d8db427cd05f79f194b55bca87d3ffb2646bff6ccd4939c5f34d0230ff7f09"
 		},
 		{
 			"path": "ui/index.ts",
@@ -898,7 +898,7 @@
 		{
 			"path": "ui/MultiSelect.svelte",
 			"bytes": 8515,
-			"sha256": "eb2ecad7e2d6b05350803df8e364af99373a2b08f36dbeec24e3156b1b71ca5e"
+			"sha256": "3b33a46a5aea042b10a72ff67526b595aa691fa9c0c93d4a95c575142f81a2e4"
 		},
 		{
 			"path": "ui/NativeSelect.svelte",
@@ -1028,7 +1028,7 @@
 		{
 			"path": "ui/Radio.svelte",
 			"bytes": 3160,
-			"sha256": "d0da7ec0fea59e467efa137aa14a96d718bf07737ef631e5533cec0a9102fe71"
+			"sha256": "e971ddb925bcd12035eb230c5199a99a7a90b9320fc7c396363db30f989d9593"
 		},
 		{
 			"path": "ui/Select.svelte",
