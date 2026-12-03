@@ -74,8 +74,8 @@
 		</span>
 	</span>
 	<span class="text-label text-foreground flex min-h-11 flex-1 flex-col gap-1 ps-3">
-		<span>{label}</span>{#if description}<span id={descriptionId} class={cn(helperBase, "text-muted-foreground")}
-				>{description}</span
-			>{/if}
+		<span>{label}</span>{#if description}<span id={descriptionId} class={cn(helperBase, "text-muted-foreground")}>
+				{description}
+			</span>{/if}
 	</span>
 </label>

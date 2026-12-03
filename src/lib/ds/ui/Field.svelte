@@ -66,8 +66,9 @@
 	<label
 		for={controlId}
 		class={hideLabel ? "sr-only" : cn(labelBase, "mb-0", disabled ? "text-disabled-foreground" : "text-foreground")}
-		>{label}{#if required && !hideLabel}<span aria-hidden="true"> *</span>{/if}</label
 	>
+		{label}{#if required && !hideLabel}<span aria-hidden="true"> *</span>{/if}
+	</label>
 	{#if control}
 		{@render control(controlProps)}
 	{:else if children}

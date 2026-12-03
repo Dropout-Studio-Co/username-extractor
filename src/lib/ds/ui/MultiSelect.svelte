@@ -151,9 +151,9 @@
 				data-invalid={controlInvalid ? "true" : undefined}
 				class="field-control focus:surface-control-hover focus-visible:bg-focus-surface! focus-visible:text-focus-foreground! lg:pointer-fine:text-label flex min-h-11 w-full min-w-0 items-center justify-between gap-2 text-start text-base leading-6 disabled:cursor-not-allowed motion-reduce:transition-none forced-colors:bg-[Canvas] forced-colors:text-[CanvasText] lg:pointer-fine:leading-5"
 			>
-				<span class={cn("min-w-0 truncate", !selectedLabels && "text-muted-foreground")}
-					>{selectedLabels || placeholder}</span
-				>
+				<span class={cn("min-w-0 truncate", !selectedLabels && "text-muted-foreground")}>
+					{selectedLabels || placeholder}
+				</span>
 				<ChevronsUpDown size={16} class="text-muted-foreground shrink-0" aria-hidden="true" />
 			</BitsCombobox.Trigger>
 		</div>
