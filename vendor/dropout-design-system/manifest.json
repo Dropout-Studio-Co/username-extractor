@@ -2,7 +2,7 @@
 	"schemaVersion": 2,
 	"kind": "dropout-ds-parity",
 	"mode": "full",
-	"sourceRepository": "https://github.com/beyourahi/dropout-design-system.git",
+	"sourceRepository": "https://github.com/Dropout-Studio-Co/dropout-design-system.git",
 	"dsVersion": "3.6.3",
 	"canonicalCommit": "89fd70858abde05557cccc42e6be7eced60cbac2",
 	"sourceSubtree": "src/lib",
