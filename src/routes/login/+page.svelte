@@ -17,7 +17,7 @@
     import { ArrowLeft, Fingerprint } from "@lucide/svelte";
     import HeroHeading from "$lib/components/HeroHeading.svelte";
     import { Cta, cn } from "$lib/ds";
-    import { isPlatformAuthenticatorAvailable, detectPlatform, biometricLabel } from "$lib/ds/adapters";
+    import { isPlatformAuthenticatorAvailable, detectPlatform, biometricLabel } from "$lib/utils/biometric";
 
     let isLoading = $state(false);
     let error = $state<string | null>(null);

@@ -20,9 +20,6 @@
     import {
         Heading,
         Eyebrow,
-        SettingsSection,
-        SettingsRow,
-        SettingsActions,
         Cta,
         Input,
         Select,
@@ -33,7 +30,10 @@
         helperBase,
         metaBase
     } from "$lib/ds";
-    import { isPlatformAuthenticatorAvailable, detectPlatform, biometricLabel } from "$lib/ds/adapters";
+    import SettingsSection from "$lib/components/SettingsSection.svelte";
+    import SettingsRow from "$lib/components/SettingsRow.svelte";
+    import SettingsActions from "$lib/components/SettingsActions.svelte";
+    import { isPlatformAuthenticatorAvailable, detectPlatform, biometricLabel } from "$lib/utils/biometric";
     import Switch from "$lib/components/Switch.svelte";
     import TextInput from "$lib/components/TextInput.svelte";
 
