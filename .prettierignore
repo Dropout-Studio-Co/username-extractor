@@ -11,4 +11,4 @@ src/lib/ds
 migrations/
 
 # Vendored Dropout Design System metadata — generated verbatim by dropout-ds-sync.
-vendor/dropout-design-system/
+vendor/ds-design-system/
