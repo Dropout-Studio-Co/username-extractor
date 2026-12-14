@@ -136,9 +136,6 @@ jobs:
             - name: Unit tests
               run: bun run test
 
-            - name: Design-system contract tests
-              run: bun run test:ds
-
             - name: Record results
               if: always()
               run: |

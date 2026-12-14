@@ -4,9 +4,9 @@
  * Color / type / space / motion-ease tokens come from the vendored Dropout
  * Design System (`src/lib/ds`) — the single source of visual truth, shared with
  * the sibling tools (day-zero, invoice-generator, order-processor). DS tokens.css
- * supplies the ink ramp, semantic aliases, the editorial layer (signal / ink-muted
- * / hair), the type scale, the Google Sans fonts, radius, shadows, --ease, the
- * shell vars, the @custom-variant set, and the base layer. DS is VENDORED at
+ * supplies the semantic palette, the editorial layer (signal / ink-muted / hair),
+ * the type scale, the Google Sans fonts, radius, shadows, the --motion-ease scale,
+ * the shell vars, the @custom-variant set, and the base layer. DS is VENDORED at
  * src/lib/ds (run `bun run sync-ds` / `dropout-ds-sync` to refresh). Tailwind v4
  * auto-scans src/, so DS utilities (bg-signal, border-hair, …) are generated with
  * no `@source` needed.
@@ -40,19 +40,21 @@
        the canvas without sprawling edge-to-edge. */
     --content-max: 1280px;
 
-    /* shadcn popover surface → DS card; a touch stronger hairline → ink-600 */
+    /* shadcn popover surface → DS card; a touch stronger hairline → the DS accent
+       (same value as the retired ink-600 step), so it survives the 4.0.0 token swap */
     --popover: var(--card);
     --popover-foreground: var(--card-foreground);
-    --border-strong: var(--color-ink-600);
+    --border-strong: var(--accent);
 
     /* THE single tool accent — mint-emerald (was hsl(160 84% 39%)) */
     --brand: oklch(0.696 0.149 162.5);
-    /* Text ON the solid mint fill must be the DARK ink, not ink-50: near-white on
-       mint is only ~2.4:1 (fails WCAG AA). Dark ink on mint is ~6.2:1 and mirrors
-       how the sibling tools put text-background (dark) on their light signal pill.
-       Used only by Button.svelte's `brand` variant — every other bg-brand use is a
-       textless dot/track/scan fill, so this never risks dark-on-dark. */
-    --brand-foreground: var(--color-ink-950);
+    /* Text ON the solid mint fill must be the DARK ink, not the near-white signal:
+       near-white on mint is only ~2.4:1 (fails WCAG AA). The themed background is
+       dark in this app and mirrors how the sibling tools put text-background (dark)
+       on their light signal pill. Used only by Button.svelte's `brand` variant —
+       every other bg-brand use is a textless dot/track/scan fill, so this never
+       risks dark-on-dark. */
+    --brand-foreground: var(--background);
     --brand-soft: oklch(0.696 0.149 162.5 / 0.12);
     --brand-border: oklch(0.696 0.149 162.5 / 0.35);
 
@@ -75,8 +77,8 @@
     --tier-med-foreground: oklch(0.875 0.114 84);
     --tier-med-bg: oklch(0.8 0.142 79 / 0.1);
     --tier-med-border: oklch(0.8 0.142 79 / 0.3);
-    --tier-review: var(--color-ink-400);
-    --tier-review-foreground: var(--color-ink-300);
+    --tier-review: oklch(0.63 0 0);
+    --tier-review-foreground: var(--muted-foreground);
     --tier-review-bg: oklch(0.63 0 0 / 0.08);
     --tier-review-border: oklch(0.63 0 0 / 0.22);
     --tier-failed: oklch(0.645 0.196 25);
@@ -196,6 +198,14 @@
     [data-slot="dialog-close"] {
         @apply select-none;
     }
+
+    /* Stock field controls inherit their text color from the surface they sit on;
+       without this the focused value can render dark-on-dark. Pin it to the
+       foreground token so the typed/selected text stays readable in every state. */
+    [data-slot="input"]:focus-visible,
+    [data-slot="select-trigger"]:focus-visible {
+        color: var(--foreground);
+    }
 }
 
 html,
@@ -259,7 +269,7 @@ body {
     }
 }
 .shimmer {
-    background: linear-gradient(90deg, var(--color-ink-900) 0%, var(--color-ink-800) 50%, var(--color-ink-900) 100%);
+    background: linear-gradient(90deg, var(--card) 0%, var(--secondary) 50%, var(--card) 100%);
     background-size: 200% 100%;
     animation: shimmer-anim 1.4s ease-in-out infinite;
 }
@@ -281,7 +291,7 @@ body {
 }
 [data-slot="dialog-content"],
 [data-dialog-content] {
-    animation-timing-function: var(--ease);
+    animation-timing-function: var(--motion-ease);
 }
 
 /* Mobile 16px input floor — OUTSIDE @layer so it outranks Tailwind utilities and

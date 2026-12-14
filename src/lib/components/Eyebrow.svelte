@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { Snippet, Component } from "svelte";
-    import { cn } from "$lib/ds";
+    import { cn } from "$lib/ds/utils";
 
     let {
         icon: IconC,

@@ -1,6 +1,9 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
-    import { cn, labelBase, helperBase } from "$lib/ds";
+    import { cn } from "$lib/ds/utils";
+
+    const labelBase = "mb-2.5 block text-micro text-muted-foreground uppercase";
+    const helperBase = "text-caption leading-relaxed text-muted-foreground text-pretty";
 
     /**
      * One settings field row. Label and control share a row while both have

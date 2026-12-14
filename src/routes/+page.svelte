@@ -3,7 +3,7 @@
     import { goto, beforeNavigate } from "$app/navigation";
     import { toast } from "svelte-sonner";
     import { Sparkles, AlertTriangle, Cloud, LogIn } from "@lucide/svelte";
-    import { Eyebrow } from "$lib/ds";
+    import { Eyebrow } from "$lib/ds/signature";
     import UploadDropzone from "$lib/components/UploadDropzone.svelte";
     import Switch from "$lib/components/Switch.svelte";
     import Button from "$lib/components/Button.svelte";

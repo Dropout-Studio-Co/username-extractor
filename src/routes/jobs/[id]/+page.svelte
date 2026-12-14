@@ -10,10 +10,14 @@
     import Button from "$lib/components/Button.svelte";
     import Eyebrow from "$lib/components/Eyebrow.svelte";
     import { createJobStream } from "$lib/client/job-stream.svelte";
-    import { Heading, cn, pillBase } from "$lib/ds";
+    import { Heading } from "$lib/ds/signature";
+    import { cn } from "$lib/ds/utils";
     import { buildProfileUrl, type ExtractionKind, type Platform } from "$lib/social/platform";
     import type { JobItem } from "$lib/server/schema";
     import type { ItemStatus, Tier, NotionStatus } from "$lib/types/messages";
+
+    const pillBase =
+        "inline-flex max-w-full min-w-0 items-center justify-center rounded-full px-4 py-2 text-micro text-center wrap-anywhere uppercase transition-colors duration-base ease-standard focus-visible:bg-focus-surface focus-visible:text-focus-foreground pointer-coarse:min-h-11";
 
     let { data } = $props();
 

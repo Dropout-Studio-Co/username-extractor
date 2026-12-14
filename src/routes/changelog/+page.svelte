@@ -9,7 +9,7 @@
 -->
 <script lang="ts">
     import { CHANGELOG_ENTRIES, type ChangelogEntry } from "$lib/data/changelog";
-    import { Heading, Eyebrow } from "$lib/ds";
+    import { Eyebrow, Heading } from "$lib/ds/signature";
 
     type ChangelogGroup = {
         date: string;

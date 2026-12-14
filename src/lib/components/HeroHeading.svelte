@@ -1,5 +1,8 @@
 <script lang="ts">
-    import { cn, Heading, helperBase } from "$lib/ds";
+    import { Heading } from "$lib/ds/signature";
+    import { cn } from "$lib/ds/utils";
+
+    const helperBase = "text-caption leading-relaxed text-muted-foreground text-pretty";
 
     let {
         emoji = "🔎",

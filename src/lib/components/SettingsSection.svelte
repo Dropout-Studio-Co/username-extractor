@@ -1,7 +1,10 @@
 <script lang="ts">
     import type { Component, Snippet } from "svelte";
     import type { HTMLAttributes } from "svelte/elements";
-    import { Heading, cn, helperBase } from "$lib/ds";
+    import { Heading } from "$lib/ds/signature";
+    import { cn } from "$lib/ds/utils";
+
+    const helperBase = "text-caption leading-relaxed text-muted-foreground text-pretty";
 
     /**
      * One canonical Settings section card — a contextual raised surface with a

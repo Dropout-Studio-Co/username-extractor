@@ -16,7 +16,8 @@
     import { env as publicEnv } from "$env/dynamic/public";
     import { ArrowLeft, Fingerprint } from "@lucide/svelte";
     import HeroHeading from "$lib/components/HeroHeading.svelte";
-    import { Cta, cn } from "$lib/ds";
+    import { Cta } from "$lib/ds/signature";
+    import { cn } from "$lib/ds/utils";
     import { isPlatformAuthenticatorAvailable, detectPlatform, biometricLabel } from "$lib/utils/biometric";
 
     let isLoading = $state(false);
@@ -168,7 +169,7 @@
     >
         <span class="inline-flex items-center gap-2.5">
             <ArrowLeft
-                class="size-4 transition-transform duration-300 ease-[var(--ease)] group-hover:-translate-x-0.5"
+                class="size-4 transition-transform duration-300 ease-[var(--motion-ease)] group-hover:-translate-x-0.5"
                 strokeWidth={2.25}
                 aria-hidden="true"
             />
