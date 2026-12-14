@@ -1,0 +1,834 @@
+@custom-variant dark (&:is(.dark *));
+
+@custom-variant hover {
+	@media (hover: hover) and (pointer: fine) {
+		&:hover {
+			@slot;
+		}
+	}
+}
+
+@custom-variant group-hover {
+	@media (hover: hover) and (pointer: fine) {
+		&:is(:where(.group):hover *) {
+			@slot;
+		}
+	}
+}
+
+@custom-variant touch (@media (hover: none) and (pointer: coarse));
+
+:root {
+	--text-micro: 0.625rem;
+	--text-caption: 0.75rem;
+	--text-label: 0.875rem;
+	--text-body: 1rem;
+	--text-body-lg: 1.0625rem;
+	--text-button: 0.875rem;
+	--text-lead: 1.125rem;
+	--text-subtitle: clamp(1.25rem, calc(1.125rem + 0.625vw), 1.5rem);
+	--text-title-sm: clamp(1.375rem, calc(1.125rem + 1vw), 1.875rem);
+	--text-title: clamp(1.75rem, calc(1.5rem + 1vw), 2.25rem);
+	--text-title-lg: clamp(2rem, calc(1.625rem + 1.75vw), 3rem);
+	--text-display: clamp(2.5rem, calc(2rem + 2.5vw), 3.75rem);
+	--text-hero: clamp(3rem, calc(2.75rem + 3.5vw), 6rem);
+	--font-weight-thin: 300;
+	--font-weight-regular: 400;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--wght-thin: var(--font-weight-thin);
+	--leading-tight-custom: 1.2;
+	--leading-heading: 1.25;
+	--leading-body: 1.625;
+	--radius-small: max(0px, calc(var(--radius) - 0.375rem));
+	--radius-control: max(0px, calc(var(--radius) - 0.125rem));
+	--radius-surface: var(--radius);
+	--radius-overlay: calc(var(--radius) + 0.125rem);
+	--radius-choice: var(--radius-small);
+	--radius-full: 9999px;
+	--pad: 1.125rem;
+	--maxw: 1560px;
+	--content-max: 1280px;
+	--settings-max: 960px;
+	--dialog-max: 32rem;
+	--table-min: 42rem;
+	--shell-x: max(
+		var(--pad),
+		env(safe-area-inset-left, 0px),
+		env(safe-area-inset-right, 0px),
+		calc((100% - var(--maxw)) / 2)
+	);
+	--nav-h: 74px;
+	--nav-safe: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+	--content-pad: 1rem;
+	--content-x: max(
+		var(--content-pad),
+		env(safe-area-inset-left, 0px),
+		env(safe-area-inset-right, 0px),
+		calc((100% - var(--content-max)) / 2)
+	);
+	--control-sm: 2.25rem;
+	--control-md: 2.5rem;
+	--control-lg: 2.75rem;
+	--spacing-field-x: 0.9375rem;
+	--spacing-field-y: 0.8125rem;
+	--spacing-section: 6rem;
+	--motion-fast: 150ms;
+	--motion-base: 250ms;
+	--motion-hover: 300ms;
+	--motion-slow: 350ms;
+	--motion-editorial: 450ms;
+	--motion-tabs-indicator: 500ms;
+	--motion-cta-pulse: 2800ms;
+	--motion-status-pulse: 2500ms;
+	--motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+	--motion-ease-standard: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+	--motion-ease-interaction: cubic-bezier(0.4, 0, 0.2, 1);
+	--motion-ease-emphasized: cubic-bezier(0.65, 0, 0.35, 1);
+	--motion-ease-decelerate: cubic-bezier(0.16, 1, 0.3, 1);
+	--elev-float: 0px 12px 32px -12px oklch(0 0 0 / 0.65), 0px 4px 12px -6px oklch(0 0 0 / 0.5);
+	--elev-modal: 0px 28px 70px -16px oklch(0 0 0 / 0.75);
+	--status-connected: oklch(0.52 0.11 162.5);
+}
+
+.dark {
+	--status-connected: oklch(0.696 0.149 162.5);
+}
+
+@media (max-width: 639.98px) {
+	:root {
+		--pad: clamp(12px, 3.3vw, 18px);
+	}
+}
+
+@media (min-width: 1920px) {
+	:root {
+		--maxw: 1660px;
+	}
+}
+
+@media (min-width: 2560px) {
+	:root {
+		--maxw: 1960px;
+		--pad: clamp(18px, 6vw, 160px);
+	}
+}
+
+@media (min-width: 3840px) {
+	:root {
+		--maxw: 2560px;
+		--pad: clamp(18px, 6vw, 220px);
+	}
+}
+
+:root,
+.dark {
+	--surface-1: color-mix(in oklch, var(--background) 96%, var(--foreground));
+	--surface-2: color-mix(in oklch, var(--background) 92%, var(--foreground));
+	--surface-3: color-mix(in oklch, var(--background) 89%, var(--foreground));
+	--surface-hover: var(--surface-2);
+	--surface-overlay: var(--surface-3);
+	--disabled-background: color-mix(in oklch, var(--background) 80%, var(--foreground));
+	--disabled-foreground: color-mix(in oklch, var(--foreground) 65%, var(--background));
+	--signal: var(--foreground);
+	--ink-muted: var(--muted-foreground);
+	--ink-2: var(--secondary);
+	--hair: color-mix(in oklch, var(--foreground) 10%, transparent);
+	--hair-soft: color-mix(in oklch, var(--foreground) 6%, transparent);
+	--glass: color-mix(in oklch, var(--background) 72%, transparent);
+	--glass-border: color-mix(in oklch, var(--foreground) 8%, transparent);
+	--scrollbar-thumb: color-mix(in oklch, var(--foreground) 40%, transparent);
+	--scrim: oklch(0 0 0 / 0.5);
+	--scrim-soft: oklch(0 0 0 / 0.1);
+	--control-border: var(--border);
+	--disabled-border: var(--border);
+	--focus-surface: var(--foreground);
+	--focus-foreground: var(--background);
+	--focus-button-surface: color-mix(in oklch, var(--foreground) 60%, var(--background));
+	--focus-button-foreground: var(--background);
+	--primary-hover: color-mix(in oklch, var(--primary) 82%, var(--background));
+	--primary-hover-foreground: var(--primary-foreground);
+	--ds-control-background: var(--surface-1);
+	--ds-control-hover: var(--surface-2);
+}
+
+@theme inline {
+	--text-micro: var(--text-micro);
+	--text-caption: var(--text-caption);
+	--text-label: var(--text-label);
+	--text-body: var(--text-body);
+	--text-body-lg: var(--text-body-lg);
+	--text-button: var(--text-button);
+	--text-lead: var(--text-lead);
+	--text-subtitle: var(--text-subtitle);
+	--text-title-sm: var(--text-title-sm);
+	--text-title: var(--text-title);
+	--text-title-lg: var(--text-title-lg);
+	--text-display: var(--text-display);
+	--text-hero: var(--text-hero);
+	--leading-tight-custom: var(--leading-tight-custom);
+	--leading-heading: var(--leading-heading);
+	--leading-body: var(--leading-body);
+	--radius-small: var(--radius-small);
+	--radius-control: var(--radius-control);
+	--radius-surface: var(--radius-surface);
+	--radius-overlay: var(--radius-overlay);
+	--radius-choice: var(--radius-choice);
+	--radius-full: var(--radius-full);
+	--duration-fast: var(--motion-fast);
+	--duration-base: var(--motion-base);
+	--duration-hover: var(--motion-hover);
+	--duration-slow: var(--motion-slow);
+	--duration-editorial: var(--motion-editorial);
+	--ease-standard: var(--motion-ease-standard);
+	--ease-interaction: var(--motion-ease-interaction);
+	--ease-emphasized: var(--motion-ease-emphasized);
+	--ease-decelerate: var(--motion-ease-decelerate);
+	--container-dialog: var(--dialog-max);
+	--container-table: var(--table-min);
+	--color-surface-1: var(--surface-1);
+	--color-surface-2: var(--surface-2);
+	--color-surface-3: var(--surface-3);
+	--color-surface-hover: var(--surface-hover);
+	--color-surface-overlay: var(--surface-overlay);
+	--color-signal: var(--signal);
+	--color-ink-muted: var(--ink-muted);
+	--color-ink-2: var(--ink-2);
+	--color-hair: var(--hair);
+	--color-hair-soft: var(--hair-soft);
+	--color-glass: var(--glass);
+	--color-glass-border: var(--glass-border);
+	--color-scrim: var(--scrim);
+	--color-scrim-soft: var(--scrim-soft);
+	--color-control-border: var(--control-border);
+	--color-disabled-background: var(--disabled-background);
+	--color-disabled-foreground: var(--disabled-foreground);
+	--color-disabled-border: var(--disabled-border);
+	--color-focus-surface: var(--focus-surface);
+	--color-focus-foreground: var(--focus-foreground);
+	--color-focus-button-surface: var(--focus-button-surface);
+	--color-focus-button-foreground: var(--focus-button-foreground);
+	--color-primary-hover: var(--primary-hover);
+	--color-primary-hover-foreground: var(--primary-hover-foreground);
+	--color-status-connected: var(--status-connected);
+}
+
+@layer base {
+	html {
+		color-scheme: light;
+		font-family: var(--font-sans);
+		-webkit-tap-highlight-color: transparent;
+		-webkit-text-size-adjust: 100%;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+		font-optical-sizing: auto;
+		scrollbar-width: thin;
+		scrollbar-color: var(--scrollbar-thumb) transparent;
+	}
+
+	.dark {
+		color-scheme: dark;
+	}
+
+	code,
+	pre,
+	kbd,
+	samp {
+		font-family: inherit;
+	}
+
+	body,
+	main {
+		background-color: var(--background);
+		color: var(--foreground);
+	}
+
+	:where(
+			.field-control,
+			button,
+			[role="button"],
+			[role="checkbox"],
+			[role="radio"],
+			[role="switch"],
+			a.surface-control,
+			a.primary-fill-wipe
+		):focus-visible:not([data-focus-container], [data-focus-container-target], .field-entry) {
+		outline: none;
+		background-color: var(--focus-surface);
+		color: var(--focus-foreground);
+		transition-duration: 0ms !important;
+	}
+
+	button:not(:disabled),
+	[type="button"]:not(:disabled),
+	[type="submit"]:not(:disabled),
+	[role="button"]:not([aria-disabled="true"]),
+	a[href],
+	label[for],
+	summary,
+	select:not(:disabled) {
+		cursor: pointer;
+	}
+
+	button,
+	[type="button"],
+	[type="submit"],
+	[role="button"],
+	a[href],
+	summary {
+		touch-action: manipulation;
+		-webkit-touch-callout: none;
+		-webkit-user-select: none;
+		user-select: none;
+	}
+
+	@media (hover: none) and (pointer: coarse) {
+		* {
+			cursor: auto !important;
+		}
+	}
+
+	*::-webkit-scrollbar {
+		width: 8px;
+		height: 8px;
+		background: transparent;
+	}
+
+	*::-webkit-scrollbar-thumb {
+		background: var(--scrollbar-thumb);
+		border-radius: var(--radius-small);
+	}
+
+	*::-webkit-scrollbar-track {
+		background: transparent;
+	}
+}
+
+@utility duration-fast {
+	--tw-duration: var(--motion-fast);
+	transition-duration: var(--motion-fast);
+}
+
+@utility duration-base {
+	--tw-duration: var(--motion-base);
+	transition-duration: var(--motion-base);
+}
+
+@utility duration-hover {
+	--tw-duration: var(--motion-hover);
+	transition-duration: var(--motion-hover);
+}
+
+@utility duration-slow {
+	--tw-duration: var(--motion-slow);
+	transition-duration: var(--motion-slow);
+}
+
+@utility duration-editorial {
+	--tw-duration: var(--motion-editorial);
+	transition-duration: var(--motion-editorial);
+}
+
+@utility primary-fill-wipe {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+
+	&::before {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-color: var(--primary-hover);
+		transform: translateX(-102%);
+		transition: transform var(--motion-editorial) var(--motion-ease-standard);
+		content: "";
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		&:hover::before {
+			transform: translateX(0);
+		}
+	}
+
+	&:focus-visible::before {
+		visibility: hidden;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&::before {
+			transition-duration: 0ms;
+		}
+	}
+}
+
+@utility type-display {
+	font-size: var(--text-display);
+	line-height: var(--leading-tight-custom);
+	letter-spacing: -0.02em;
+}
+
+@utility type-title-lg {
+	font-size: var(--text-title-lg);
+	line-height: var(--leading-heading);
+	letter-spacing: -0.015em;
+}
+
+@utility type-title {
+	font-size: var(--text-title);
+	line-height: var(--leading-heading);
+	letter-spacing: -0.01em;
+}
+
+@utility type-title-sm {
+	font-size: var(--text-title-sm);
+	line-height: var(--leading-heading);
+	letter-spacing: -0.005em;
+}
+
+@utility type-subtitle {
+	font-size: var(--text-subtitle);
+	line-height: var(--leading-heading);
+}
+
+@utility type-lead {
+	font-size: var(--text-lead);
+	line-height: var(--leading-body);
+}
+
+@utility type-body {
+	font-size: var(--text-body);
+	line-height: var(--leading-body);
+}
+
+@utility type-label {
+	font-size: var(--text-label);
+	line-height: var(--leading-body);
+}
+
+@utility type-caption {
+	font-size: var(--text-caption);
+	line-height: var(--leading-body);
+}
+
+@utility type-micro {
+	font-size: var(--text-micro);
+	line-height: var(--leading-body);
+}
+
+@utility marketing-shell {
+	width: 100%;
+	max-width: var(--maxw);
+	margin-inline: auto;
+	padding-inline: var(--shell-x);
+}
+
+@utility app-shell {
+	width: 100%;
+	max-width: var(--content-max);
+	margin-inline: auto;
+	padding-inline: var(--content-x);
+}
+
+@utility settings-shell {
+	width: 100%;
+	max-width: var(--settings-max);
+}
+
+@utility section-block {
+	padding-block: var(--spacing-section);
+}
+
+@utility surface-context {
+	background-color: var(--surface-1);
+	--ds-control-background: var(--surface-2);
+	--ds-control-hover: var(--surface-3);
+}
+
+@layer utilities {
+	.surface-context .surface-context {
+		background-color: var(--surface-2);
+		--ds-control-background: var(--surface-3);
+		--ds-control-hover: var(--surface-2);
+	}
+
+	.surface-context .surface-context .surface-context {
+		background-color: var(--surface-3);
+		--ds-control-background: var(--surface-2);
+		--ds-control-hover: var(--surface-3);
+	}
+
+	.surface-context .surface-context .surface-context .surface-context {
+		background-color: var(--surface-2);
+		--ds-control-background: var(--surface-3);
+		--ds-control-hover: var(--surface-2);
+	}
+
+	.surface-context .surface-context .surface-context .surface-context .surface-context {
+		background-color: var(--surface-3);
+		--ds-control-background: var(--surface-2);
+		--ds-control-hover: var(--surface-3);
+	}
+
+	.surface-context
+		.surface-context
+		.surface-context
+		.surface-context
+		.surface-context
+		.surface-context {
+		background-color: var(--surface-2);
+		--ds-control-background: var(--surface-3);
+		--ds-control-hover: var(--surface-2);
+	}
+
+	.surface-context
+		.surface-context
+		.surface-context
+		.surface-context
+		.surface-context
+		.surface-context
+		.surface-context {
+		background-color: var(--surface-3);
+		--ds-control-background: var(--surface-2);
+		--ds-control-hover: var(--surface-3);
+	}
+}
+
+@utility surface-tooltip {
+	background-color: var(--foreground);
+	color: var(--background);
+	--ds-control-background: var(--surface-3);
+	--ds-control-hover: var(--surface-2);
+}
+
+@utility surface-overlay {
+	background-color: var(--surface-overlay);
+	--ds-control-background: var(--surface-2);
+	--ds-control-hover: var(--surface-3);
+}
+
+@utility surface-1 {
+	background-color: var(--surface-1);
+	--ds-control-background: var(--surface-2);
+	--ds-control-hover: var(--surface-3);
+}
+
+@utility surface-hover {
+	background-color: var(--surface-hover);
+}
+
+@utility surface-2 {
+	background-color: var(--surface-2);
+	--ds-control-background: var(--surface-3);
+	--ds-control-hover: var(--surface-2);
+}
+
+@utility surface-3 {
+	background-color: var(--surface-3);
+	box-shadow: var(--elev-float);
+	--ds-control-background: var(--surface-2);
+	--ds-control-hover: var(--surface-3);
+}
+
+@utility surface-modal {
+	background-color: var(--surface-overlay);
+	box-shadow: var(--elev-modal);
+	--ds-control-background: var(--surface-2);
+	--ds-control-hover: var(--surface-3);
+}
+
+@utility surface-control {
+	background-color: var(--ds-control-background);
+}
+
+@utility surface-control-hover {
+	background-color: var(--ds-control-hover);
+}
+
+@utility surface-input {
+	background-color: var(--ds-control-background);
+}
+
+@utility field-control {
+	min-height: var(--control-md);
+	border: 0;
+	border-radius: var(--radius-control);
+	padding: var(--spacing-field-y) var(--spacing-field-x);
+	background-color: var(--ds-control-background);
+	color: var(--foreground);
+	transition: none;
+
+	&:is(:disabled, [aria-disabled="true"]) {
+		background-color: var(--disabled-background);
+		color: var(--disabled-foreground);
+		opacity: 1;
+	}
+}
+
+@utility field-entry {
+	caret-color: currentColor;
+	transition: none;
+
+	&::placeholder {
+		color: var(--muted-foreground);
+		opacity: 1;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		&:where(:hover:not(:disabled, [aria-disabled="true"])) {
+			background-color: var(--ds-control-hover);
+		}
+	}
+
+	&:is(:focus, :focus-visible) {
+		background-color: var(--ds-control-hover);
+		color: var(--foreground);
+		box-shadow: inset 0 0 0 2px var(--ring);
+		outline: none;
+	}
+
+	&:is(:focus, :focus-visible)::placeholder {
+		color: var(--muted-foreground);
+	}
+
+	&[aria-invalid="true"]:is(:focus, :focus-visible),
+	&[aria-invalid="true"][data-active] {
+		color: var(--foreground);
+		box-shadow: inset 0 0 0 2px var(--destructive);
+	}
+
+	&[data-active]:not([aria-invalid="true"]) {
+		background-color: var(--ds-control-hover);
+		color: var(--foreground);
+		box-shadow: inset 0 0 0 2px var(--ring);
+	}
+
+	&:where(:-webkit-autofill) {
+		-webkit-text-fill-color: var(--foreground);
+		caret-color: currentColor;
+		box-shadow: inset 0 0 0 1000px var(--ds-control-background);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		&:where(:-webkit-autofill):hover:where(:not(:disabled, [aria-disabled="true"])) {
+			box-shadow: inset 0 0 0 1000px var(--ds-control-hover);
+		}
+	}
+
+	&:where(:-webkit-autofill):is(:focus, :focus-visible) {
+		box-shadow:
+			inset 0 0 0 2px var(--ring),
+			inset 0 0 0 1000px var(--ds-control-hover);
+	}
+
+	&:where([aria-invalid="true"]):where(:-webkit-autofill) {
+		box-shadow: inset 0 0 0 1000px
+			color-mix(in oklab, var(--destructive) 20%, var(--ds-control-background));
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		&:where([aria-invalid="true"]):where(:-webkit-autofill):hover {
+			box-shadow: inset 0 0 0 1000px
+				color-mix(in oklab, var(--destructive) 20%, var(--ds-control-hover));
+		}
+	}
+
+	&[aria-invalid="true"]:where(:-webkit-autofill):is(:focus, :focus-visible) {
+		box-shadow:
+			inset 0 0 0 2px var(--destructive),
+			inset 0 0 0 1000px color-mix(in oklab, var(--destructive) 20%, var(--ds-control-hover));
+	}
+}
+
+@layer components {
+	[data-focus-container] {
+		padding-inline-start: 1.5rem;
+	}
+
+	[data-focus-container]::before {
+		content: "";
+		position: sticky;
+		inset-block-start: 0;
+		display: block;
+		inline-size: 1rem;
+		block-size: 1rem;
+		margin-inline-start: -1.5rem;
+		margin-block-end: -1rem;
+		background-color: var(--foreground);
+		opacity: 0;
+		pointer-events: none;
+		transition: none;
+		forced-color-adjust: auto;
+	}
+
+	:is([data-focus-container], [data-focus-container-target]):focus-visible {
+		outline: none;
+	}
+
+	[data-focus-container]:is(
+			:focus-visible,
+			:has(> [data-focus-container-target]:focus-visible)
+		)::before {
+		opacity: 1;
+	}
+}
+
+@media (forced-colors: active) {
+	:root,
+	.dark,
+	.light {
+		--background: Canvas;
+		--foreground: CanvasText;
+		--card: Canvas;
+		--card-foreground: CanvasText;
+		--popover: Canvas;
+		--popover-foreground: CanvasText;
+		--primary: Highlight;
+		--primary-foreground: HighlightText;
+		--secondary: ButtonFace;
+		--secondary-foreground: ButtonText;
+		--muted: ButtonFace;
+		--muted-foreground: GrayText;
+		--accent: Highlight;
+		--accent-foreground: HighlightText;
+		--destructive: Mark;
+		--destructive-foreground: MarkText;
+		--border: ButtonText;
+		--input: ButtonText;
+		--ring: Highlight;
+		--chart-1: Highlight;
+		--chart-2: Highlight;
+		--chart-3: Highlight;
+		--chart-4: Highlight;
+		--chart-5: Highlight;
+		--sidebar: Canvas;
+		--sidebar-foreground: CanvasText;
+		--sidebar-primary: Highlight;
+		--sidebar-primary-foreground: HighlightText;
+		--sidebar-accent: ButtonFace;
+		--sidebar-accent-foreground: ButtonText;
+		--sidebar-border: ButtonText;
+		--sidebar-ring: Highlight;
+		--signal: Highlight;
+		--status-connected: Highlight;
+		--ink-muted: GrayText;
+		--ink-2: ButtonFace;
+		--hair: ButtonText;
+		--hair-soft: ButtonText;
+		--glass: Canvas;
+		--glass-border: ButtonText;
+		--scrim: CanvasText;
+		--scrim-soft: Canvas;
+		--scrollbar-thumb: ButtonText;
+		--surface-1: Canvas;
+		--surface-hover: Highlight;
+		--surface-2: ButtonFace;
+		--surface-3: ButtonFace;
+		--surface-overlay: Canvas;
+		--focus-surface: CanvasText;
+		--focus-foreground: Canvas;
+		--focus-button-surface: CanvasText;
+		--focus-button-foreground: Canvas;
+		--primary-hover: Highlight;
+		--primary-hover-foreground: HighlightText;
+		--control-border: ButtonText;
+		--disabled-background: ButtonFace;
+		--disabled-foreground: GrayText;
+		--disabled-border: GrayText;
+		--ds-control-background: Canvas;
+		--ds-control-hover: Highlight;
+	}
+
+	:where(
+		.field-control:not(.field-entry),
+		button,
+		[role="button"],
+		[role="checkbox"],
+		[role="radio"],
+		[role="switch"],
+		a.surface-control,
+		a.primary-fill-wipe
+	) {
+		background-color: Highlight;
+		color: HighlightText;
+		forced-color-adjust: none;
+	}
+
+	:where(.field-entry) {
+		background-color: Field;
+		color: FieldText;
+		box-shadow: none;
+		forced-color-adjust: none;
+	}
+
+	:where(.field-entry):not([aria-invalid="true"]) {
+		outline: 1px solid CanvasText;
+		outline-offset: -1px;
+	}
+
+	:where(.field-entry):is(:focus, :focus-visible),
+	:where(.field-entry)[data-active] {
+		outline: 3px solid CanvasText;
+		outline-offset: -3px;
+	}
+
+	.field-entry::placeholder {
+		color: GrayText;
+		opacity: 1;
+	}
+
+	:where(.field-entry):is(:disabled, [aria-disabled="true"]) {
+		background-color: Field;
+		color: GrayText;
+		forced-color-adjust: none;
+	}
+
+	:where(.field-entry):is(:disabled, [aria-disabled="true"]):not([aria-invalid="true"]) {
+		outline: 1px solid GrayText;
+		outline-offset: -1px;
+	}
+
+	:where(
+			.field-control,
+			button,
+			[role="button"],
+			[role="checkbox"],
+			[role="radio"],
+			[role="switch"],
+			a.surface-control,
+			a.primary-fill-wipe
+		):focus-visible:not([data-focus-container], [data-focus-container-target], .field-entry) {
+		background-color: CanvasText !important;
+		color: Canvas !important;
+	}
+
+	.field-control:not(.field-entry)::placeholder {
+		color: HighlightText;
+		opacity: 1;
+	}
+
+	[aria-invalid="true"] {
+		background-color: Mark;
+		color: MarkText;
+	}
+
+	.field-entry[aria-invalid="true"]::placeholder {
+		color: MarkText;
+	}
+
+	:disabled,
+	[aria-disabled="true"] {
+		color: GrayText;
+	}
+
+	:where(
+		button,
+		[role="button"],
+		.field-control:not(.field-entry),
+		a.surface-control,
+		a.primary-fill-wipe
+	):is(:disabled, [aria-disabled="true"]) {
+		color: HighlightText;
+		opacity: 0.75;
+	}
+}

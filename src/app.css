@@ -3,13 +3,13 @@
  *
  * Color / type / space / motion-ease tokens come from the vendored Dropout
  * Design System (`src/lib/ds`) — the single source of visual truth, shared with
- * the sibling tools (day-zero, invoice-generator, order-processor). DS tokens.css
- * supplies the semantic palette, the editorial layer (signal / ink-muted / hair),
- * the type scale, the Google Sans fonts, radius, shadows, the --motion-ease scale,
- * the shell vars, the @custom-variant set, and the base layer. DS is VENDORED at
- * src/lib/ds (run `bun run sync-ds` / `dropout-ds-sync` to refresh). Tailwind v4
- * auto-scans src/, so DS utilities (bg-signal, border-hair, …) are generated with
- * no `@source` needed.
+ * the sibling tools (day-zero, invoice-generator, order-processor). DS theme.css
+ * + brand.css supply the semantic palette, the editorial layer (signal /
+ * ink-muted / hair), the type scale, the Google Sans fonts, radius, shadows, the
+ * --motion-ease scale, the shell vars, the @custom-variant set, and the base
+ * layer. DS is VENDORED at src/lib/ds (run `bun run sync-ds` /
+ * `dropout-ds-sync` to refresh). Tailwind v4 auto-scans src/, so DS utilities
+ * (bg-signal, border-hair, …) are generated with no `@source` needed.
  *
  * This file keeps ONLY what the DS doesn't cover: the tool-specific token layer —
  * the mint-emerald `--brand` accent and the FUNCTIONAL color-coding (job status,
@@ -20,7 +20,8 @@
  * <html class="dark">) — the DS canonical theme.
  */
 @import "tailwindcss";
-@import "./lib/ds/styles/tokens.css";
+@import "./lib/ds/styles/theme.css";
+@import "./lib/ds/styles/brand.css";
 @import "./lib/ds/styles/animations.css";
 @import "tw-animate-css";
 
@@ -40,11 +41,19 @@
        the canvas without sprawling edge-to-edge. */
     --content-max: 1280px;
 
-    /* shadcn popover surface → DS card; a touch stronger hairline → the DS accent
-       (same value as the retired ink-600 step), so it survives the 4.0.0 token swap */
+    /* Intentional tool override of the DS 4.0.0 palette. DS `.dark` DOES ship
+       --popover / --popover-foreground (a lighter neutral, oklch(0.269 0 0)); this
+       tool deliberately re-pins them to the card surface so menus/dialogs sit on the
+       same plane as the cards they anchor to. --border-strong is the tool's touch
+       stronger hairline → the DS accent (the 4.0.0 replacement for the retired ink-600
+       step). */
     --popover: var(--card);
     --popover-foreground: var(--card-foreground);
     --border-strong: var(--accent);
+
+    /* Legacy `--ease` alias — the components still using ease-[var(--ease)] /
+       style:transition="… var(--ease)" keep resolving to the canonical DS curve. */
+    --ease: var(--motion-ease);
 
     /* THE single tool accent — mint-emerald (was hsl(160 84% 39%)) */
     --brand: oklch(0.696 0.149 162.5);
@@ -126,6 +135,8 @@
     /* Tool-only color utilities. The semantic palette (background/foreground/card/
        primary/…/destructive/border/input/ring), the signal/ink-muted/hair editorial
        layer, fonts, radius-*, shadow-*, text-*, and leading-* all come from the DS.
+       (DS theme.css already declares --color-popover / --color-popover-foreground, so
+       they are deliberately not re-declared here.)
 
        NOTE: --color-fg / --color-muted-fg are transitional aliases so any not-yet-
        migrated `text-fg` / `text-muted-fg` utilities still resolve to DS tokens while
@@ -133,8 +144,6 @@
     --color-fg: var(--foreground);
     --color-muted-fg: var(--ink-muted);
 
-    --color-popover: var(--popover);
-    --color-popover-foreground: var(--popover-foreground);
     --color-border-strong: var(--border-strong);
 
     --color-brand: var(--brand);
@@ -199,9 +208,33 @@
         @apply select-none;
     }
 
+    /* The DS brand layer intentionally inverts focus on a fixed set of selectors
+       (:where(field-control, button, role=button/checkbox/radio/switch, a.surface-
+       control, a.primary-fill-wipe)) — white --focus-surface, dark --focus-foreground,
+       outline: none. That inversion is the Dropout signature and stays on the DS
+       controls, but on this tool's stock shadcn chrome it repaints the button fill
+       (and wipes the real focus ring), so neutralize it here. Same (0,2,0)
+       specificity as the DS rule and later in source order, so this wins. The fill
+       is reset to `transparent` and the text to `inherit` rather than
+       `revert-layer`: Tailwind v4 preflight also lives in `@layer base`, so a layer
+       rollback would land on the UA defaults (gray `ButtonFace`) instead of the
+       surrounding surface. */
+    :where(button, [role="button"], [role="checkbox"], [role="radio"], [role="switch"]):focus-visible:not(
+            .field-control,
+            .surface-control,
+            .primary-fill-wipe
+        ) {
+        background-color: transparent;
+        color: inherit;
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+    }
+
     /* Stock field controls inherit their text color from the surface they sit on;
        without this the focused value can render dark-on-dark. Pin it to the
-       foreground token so the typed/selected text stays readable in every state. */
+       foreground token so the typed/selected text stays readable in every state.
+       Declared after the focus reset above so it wins source order for
+       `[data-slot="select-trigger"]` (a `button`), which the reset also repaints. */
     [data-slot="input"]:focus-visible,
     [data-slot="select-trigger"]:focus-visible {
         color: var(--foreground);
