@@ -62,3 +62,29 @@ describe("DS 4.0.0 migration contract", () => {
         expect(ci).not.toContain("test:ds");
     });
 });
+
+describe("DS 4.0.0 stylesheet wiring", () => {
+    const appCss = readFileSync(join(SRC, "app.css"), "utf8");
+    const imports = [...appCss.matchAll(/@import\s+["'](.+?)["'];/g)]
+        .map((match) => match[1])
+        .filter((specifier): specifier is string => specifier !== undefined);
+
+    it("imports the 4.0.0 theme stylesheet before the brand stylesheet", () => {
+        const theme = imports.indexOf("./lib/ds/styles/theme.css");
+        const brand = imports.indexOf("./lib/ds/styles/brand.css");
+        expect(theme).toBeGreaterThanOrEqual(0);
+        expect(brand).toBeGreaterThan(theme);
+    });
+
+    it("imports no retired tokens stylesheet", () => {
+        expect(imports.filter((specifier) => /tokens\.css$/.test(specifier))).toEqual([]);
+    });
+
+    it("pins the vendored design system manifest to 4.0.0", () => {
+        const manifest = JSON.parse(
+            readFileSync(join(ROOT, "vendor", "ds-design-system", "manifest.json"), "utf8")
+        ) as { dsVersion: string; fileCount: number };
+        expect(manifest.dsVersion).toBe("4.0.0");
+        expect(manifest.fileCount).toBe(11);
+    });
+});
