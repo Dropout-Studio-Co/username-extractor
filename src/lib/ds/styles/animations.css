@@ -1,10 +1,3 @@
-/**
- * DROPOUT STUDIO — MOTION
- * Optional keyframes for component flourishes. Import after tokens:
- *     @import "@dropout/ds/animations.css";
- * Used by <Cta dot> (pulse) and the optional CTA sheen. Respects reduced-motion.
- */
-
 @keyframes ctaPulse {
 	0%,
 	100% {
@@ -29,32 +22,39 @@
 	}
 }
 
-/* =============================================================================
-   SHARED UTILITIES
-   Promoted from the sibling tools (day-zero, order-processor, invoice-generator,
-   username-extractor) so all four stay byte-identical. Tool-specific keyframes
-   (copilot, launcher, scan, shimmer) stay in their own app.css. Keyframe names are
-   ds-prefixed to avoid collision while apps drop their local copies.
-   ============================================================================= */
-
-/* GPU-smoothed all-purpose transition (was each app's local .sleek). */
-.sleek,
-.motion-state {
-	transform: translateZ(0);
+@utility sleek {
 	transition:
 		color var(--motion-base) var(--motion-ease-standard),
 		background-color var(--motion-base) var(--motion-ease-standard),
-		box-shadow var(--motion-base) var(--motion-ease-standard),
 		opacity var(--motion-base) var(--motion-ease-standard),
 		transform var(--motion-base) var(--motion-ease-standard);
+
+	@media (prefers-reduced-motion: reduce) {
+		transition-duration: 0ms;
+	}
 }
 
-/* Color/opacity transition for status-driven surfaces. */
-.status-transition {
+@utility motion-state {
+	transition:
+		color var(--motion-base) var(--motion-ease-standard),
+		background-color var(--motion-base) var(--motion-ease-standard),
+		opacity var(--motion-base) var(--motion-ease-standard),
+		transform var(--motion-base) var(--motion-ease-standard);
+
+	@media (prefers-reduced-motion: reduce) {
+		transition-duration: 0ms;
+	}
+}
+
+@utility status-transition {
 	transition:
 		color var(--motion-base) var(--motion-ease-standard),
 		background-color var(--motion-base) var(--motion-ease-standard),
 		opacity var(--motion-base) var(--motion-ease-standard);
+
+	@media (prefers-reduced-motion: reduce) {
+		transition-duration: 0ms;
+	}
 }
 
 @keyframes ds-status-pulse {
@@ -66,8 +66,13 @@
 		opacity: 0.5;
 	}
 }
-.status-dot-pulse {
+
+@utility status-dot-pulse {
 	animation: ds-status-pulse var(--motion-status-pulse) ease-in-out infinite;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
 }
 
 @keyframes ds-slide-in {
@@ -80,8 +85,13 @@
 		transform: translateY(0);
 	}
 }
-.slide-in {
+
+@utility slide-in {
 	animation: ds-slide-in var(--motion-slow) var(--motion-ease-decelerate) both;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
 }
 
 @keyframes ds-fade-in {
@@ -92,20 +102,29 @@
 		opacity: 1;
 	}
 }
-.fade-in {
-	animation: ds-fade-in var(--motion-base) var(--motion-ease-decelerate) both;
-}
 
-@media (prefers-reduced-motion: reduce) {
-	.status-dot-pulse,
-	.slide-in,
-	.fade-in {
+@utility fade-in {
+	animation: ds-fade-in var(--motion-base) var(--motion-ease-decelerate) both;
+
+	@media (prefers-reduced-motion: reduce) {
 		animation: none;
 	}
+}
 
-	.sleek,
-	.motion-state,
-	.status-transition {
-		transition-duration: 0ms;
+@keyframes ds-caret-blink {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0;
+	}
+}
+
+@utility animate-caret-blink {
+	animation: ds-caret-blink 1s steps(2, start) infinite;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
 	}
 }
