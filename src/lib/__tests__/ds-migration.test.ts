@@ -76,6 +76,13 @@ describe("DS 4.0.0 stylesheet wiring", () => {
         expect(brand).toBeGreaterThan(theme);
     });
 
+    it("imports the animations stylesheet after the brand stylesheet", () => {
+        const brand = imports.indexOf("./lib/ds/styles/brand.css");
+        const animations = imports.indexOf("./lib/ds/styles/animations.css");
+        expect(animations).toBeGreaterThanOrEqual(0);
+        expect(animations).toBeGreaterThan(brand);
+    });
+
     it("imports no retired tokens stylesheet", () => {
         expect(imports.filter((specifier) => /tokens\.css$/.test(specifier))).toEqual([]);
     });

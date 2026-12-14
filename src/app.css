@@ -41,9 +41,12 @@
        the canvas without sprawling edge-to-edge. */
     --content-max: 1280px;
 
-    /* Tool overrides the DS doesn't ship: the shadcn popover surface → DS card, and
-       a touch stronger hairline → the DS accent (the 4.0.0 replacement for the retired
-       ink-600 step). */
+    /* Intentional tool override of the DS 4.0.0 palette. DS `.dark` DOES ship
+       --popover / --popover-foreground (a lighter neutral, oklch(0.269 0 0)); this
+       tool deliberately re-pins them to the card surface so menus/dialogs sit on the
+       same plane as the cards they anchor to. --border-strong is the tool's touch
+       stronger hairline → the DS accent (the 4.0.0 replacement for the retired ink-600
+       step). */
     --popover: var(--card);
     --popover-foreground: var(--card-foreground);
     --border-strong: var(--accent);
@@ -211,6 +214,25 @@
     [data-slot="input"]:focus-visible,
     [data-slot="select-trigger"]:focus-visible {
         color: var(--foreground);
+    }
+
+    /* The DS brand layer intentionally inverts focus on a fixed set of selectors
+       (:where(field-control, button, role=button/checkbox/radio/switch, a.surface-
+       control, a.primary-fill-wipe)) — white --focus-surface, dark --focus-foreground,
+       outline: none. That inversion is the Dropout signature and stays on the DS
+       controls, but on this tool's stock shadcn chrome it repaints the button fill
+       (and wipes the real focus ring), so revert it here. Same (0,2,0) specificity as
+       the DS rule and later in source order, so the revert wins; `revert-layer` drops
+       back to the DS theme layer's values instead of hard-coding this tool's colors. */
+    :where(button, [role="button"], [role="checkbox"], [role="radio"], [role="switch"]):focus-visible:not(
+            .field-control,
+            .surface-control,
+            .primary-fill-wipe
+        ) {
+        background-color: revert-layer;
+        color: revert-layer;
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
     }
 }
 
