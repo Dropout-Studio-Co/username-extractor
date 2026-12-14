@@ -8,8 +8,10 @@ import { describe, expect, it } from "vitest";
  * The legacy `$lib/ds` barrel and its ink-ramp CSS variables are gone from the
  * 4.0.0 surface, so no app file may depend on them: canonical controls come from
  * the stock shadcn-svelte primitives (`$lib/components/ui/*`), Dropout language
- * from `$lib/ds/signature`, and `cn` from `$lib/ds/utils`. The vendored tree
- * itself is untouched (and still owns its own ink ramp), so it is out of scope.
+ * from `$lib/ds/signature`, and `cn` from `$lib/ds/utils`. The vendored tree is
+ * the synced canonical `ds-design-system@4.0.0` 11-file tree (`src/lib/ds` plus
+ * `vendor/ds-design-system/manifest.json`), owned by `dropout-ds-sync --apply .`,
+ * so its own legacy names (if any survive upstream) are out of scope here.
  */
 
 const ROOT = process.cwd();
@@ -93,5 +95,18 @@ describe("DS 4.0.0 stylesheet wiring", () => {
         ) as { dsVersion: string; fileCount: number };
         expect(manifest.dsVersion).toBe("4.0.0");
         expect(manifest.fileCount).toBe(11);
+    });
+
+    it("reverts the DS focus inversion to inherited surface colors, not a layer rollback", () => {
+        const declarations = appCss.replace(/\/\*[\s\S]*?\*\//g, "");
+        expect(declarations).not.toContain("revert-layer");
+        expect(declarations).toMatch(/background-color: transparent;\s+color: inherit;/);
+    });
+
+    it("keeps the stock field text override after the DS focus reset", () => {
+        const focusReset = appCss.indexOf('[role="switch"]');
+        const fieldText = appCss.indexOf('[data-slot="select-trigger"]:focus-visible');
+        expect(focusReset).toBeGreaterThanOrEqual(0);
+        expect(fieldText).toBeGreaterThan(focusReset);
     });
 });

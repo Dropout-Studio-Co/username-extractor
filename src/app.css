@@ -208,31 +208,36 @@
         @apply select-none;
     }
 
-    /* Stock field controls inherit their text color from the surface they sit on;
-       without this the focused value can render dark-on-dark. Pin it to the
-       foreground token so the typed/selected text stays readable in every state. */
-    [data-slot="input"]:focus-visible,
-    [data-slot="select-trigger"]:focus-visible {
-        color: var(--foreground);
-    }
-
     /* The DS brand layer intentionally inverts focus on a fixed set of selectors
        (:where(field-control, button, role=button/checkbox/radio/switch, a.surface-
        control, a.primary-fill-wipe)) — white --focus-surface, dark --focus-foreground,
        outline: none. That inversion is the Dropout signature and stays on the DS
        controls, but on this tool's stock shadcn chrome it repaints the button fill
-       (and wipes the real focus ring), so revert it here. Same (0,2,0) specificity as
-       the DS rule and later in source order, so the revert wins; `revert-layer` drops
-       back to the DS theme layer's values instead of hard-coding this tool's colors. */
+       (and wipes the real focus ring), so neutralize it here. Same (0,2,0)
+       specificity as the DS rule and later in source order, so this wins. The fill
+       is reset to `transparent` and the text to `inherit` rather than
+       `revert-layer`: Tailwind v4 preflight also lives in `@layer base`, so a layer
+       rollback would land on the UA defaults (gray `ButtonFace`) instead of the
+       surrounding surface. */
     :where(button, [role="button"], [role="checkbox"], [role="radio"], [role="switch"]):focus-visible:not(
             .field-control,
             .surface-control,
             .primary-fill-wipe
         ) {
-        background-color: revert-layer;
-        color: revert-layer;
+        background-color: transparent;
+        color: inherit;
         outline: 2px solid var(--ring);
         outline-offset: 2px;
+    }
+
+    /* Stock field controls inherit their text color from the surface they sit on;
+       without this the focused value can render dark-on-dark. Pin it to the
+       foreground token so the typed/selected text stays readable in every state.
+       Declared after the focus reset above so it wins source order for
+       `[data-slot="select-trigger"]` (a `button`), which the reset also repaints. */
+    [data-slot="input"]:focus-visible,
+    [data-slot="select-trigger"]:focus-visible {
+        color: var(--foreground);
     }
 }
 
