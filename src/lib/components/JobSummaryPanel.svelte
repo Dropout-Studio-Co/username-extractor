@@ -72,7 +72,7 @@
     ]);
 
     const toneColor: Record<string, string> = {
-        default: "var(--color-ink-300)",
+        default: "var(--muted-foreground)",
         brand: "var(--brand)",
         med: "var(--tier-med-foreground)",
         failed: "var(--tier-failed-foreground)",

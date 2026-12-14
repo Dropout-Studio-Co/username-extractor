@@ -9,6 +9,7 @@ SvelteKit 5/Cloudflare Workers application that extracts usernames asynchronousl
 - Pushes auto-deploy through Cloudflare Workers Builds; never run routine manual deploys.
 - Tailwind v4 is CSS-first; do not create Tailwind or PostCSS config files.
 - Use Svelte 5 runes and `$lib` aliases.
+- UI is stock shadcn-svelte (`nova` preset) at `$lib/components/ui/*` plus the Dropout language components in `$lib/ds/signature` and `cn` from `$lib/ds/utils`; never import the retired `$lib/ds` barrel.
 
 ## Architecture and safety
 

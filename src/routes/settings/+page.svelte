@@ -17,25 +17,27 @@
         Cloud,
         Fingerprint
     } from "@lucide/svelte";
-    import {
-        Heading,
-        Eyebrow,
-        Cta,
-        Input,
-        Select,
-        StatusBadge,
-        cn,
-        inputBase,
-        bodyBase,
-        helperBase,
-        metaBase
-    } from "$lib/ds";
+    import { Cta, Eyebrow, Heading, StatusBadge } from "$lib/ds/signature";
+    import { cn } from "$lib/ds/utils";
+    import { Input } from "$lib/components/ui/input";
+    import * as Select from "$lib/components/ui/select";
     import SettingsSection from "$lib/components/SettingsSection.svelte";
     import SettingsRow from "$lib/components/SettingsRow.svelte";
     import SettingsActions from "$lib/components/SettingsActions.svelte";
     import { isPlatformAuthenticatorAvailable, detectPlatform, biometricLabel } from "$lib/utils/biometric";
     import Switch from "$lib/components/Switch.svelte";
     import TextInput from "$lib/components/TextInput.svelte";
+
+    const inputBase =
+        "field-control field-entry w-full text-base leading-6 placeholder:text-muted-foreground disabled:cursor-not-allowed aria-invalid:bg-destructive/20 aria-invalid:placeholder:text-foreground lg:pointer-fine:text-label lg:pointer-fine:leading-5";
+    const bodyBase = "text-body leading-body text-foreground";
+    const helperBase = "text-caption leading-relaxed text-muted-foreground text-pretty";
+    const metaBase = "text-caption text-muted-foreground tabular-nums";
+    const KEEP_STRATEGIES = [
+        { value: "best", label: "Best score" },
+        { value: "oldest", label: "Oldest" },
+        { value: "newest", label: "Newest" }
+    ];
 
     let { data } = $props();
 
@@ -123,6 +125,15 @@
         }
         return opts;
     });
+
+    // The stock Select renders its own trigger content, so resolve the selected
+    // option's label (or the placeholder fallback) from the same option lists.
+    const selectedModelLabel = $derived(
+        modelOptions.find((opt) => opt.id === $cfForm.cloudflareModel)?.label ?? "Select a model"
+    );
+    const selectedKeepStrategyLabel = $derived(
+        KEEP_STRATEGIES.find((opt) => opt.value === $nForm.dedupKeepStrategy)?.label ?? "Keep strategy"
+    );
 
     // Dry-run toggle for the Notion dedup form. Defaults on; Switch's hidden input
     // submits "true"/"false", matching the server's data.get("dryRun") === "true".
@@ -367,14 +378,20 @@
                         >
                             <RefreshCw class={cn("size-4", refreshingModels && "animate-spin")} aria-hidden="true" />
                         </button>
-                        <Select
-                            id="cf-model"
-                            name="cloudflareModel"
-                            bind:value={$cfForm.cloudflareModel}
-                            items={modelOptions.map((opt) => ({ value: opt.id, label: opt.label }))}
-                            placeholder="Select a model"
-                            class="w-full"
-                        />
+                        <Select.Root type="single" name="cloudflareModel" bind:value={$cfForm.cloudflareModel}>
+                            <Select.Trigger id="cf-model" class="w-full">
+                                {#if $cfForm.cloudflareModel}
+                                    {selectedModelLabel}
+                                {:else}
+                                    <span class="text-muted-foreground">Select a model</span>
+                                {/if}
+                            </Select.Trigger>
+                            <Select.Content>
+                                {#each modelOptions as opt (opt.id)}
+                                    <Select.Item value={opt.id} label={opt.label}>{opt.label}</Select.Item>
+                                {/each}
+                            </Select.Content>
+                        </Select.Root>
                     </div>
                     <p class={cn(helperBase, "mt-2")}>
                         Kimi K2.6 is recommended. Others are experimental and may be less reliable.
@@ -558,18 +575,20 @@
                     hint="Which entry to keep when merging duplicate usernames in Notion."
                     htmlFor="dedupKeepStrategy"
                 >
-                    <Select
-                        id="dedupKeepStrategy"
-                        name="dedupKeepStrategy"
-                        bind:value={$nForm.dedupKeepStrategy}
-                        items={[
-                            { value: "best", label: "Best score" },
-                            { value: "oldest", label: "Oldest" },
-                            { value: "newest", label: "Newest" }
-                        ]}
-                        placeholder="Keep strategy"
-                        class="w-full"
-                    />
+                    <Select.Root type="single" name="dedupKeepStrategy" bind:value={$nForm.dedupKeepStrategy}>
+                        <Select.Trigger id="dedupKeepStrategy" class="w-full">
+                            {#if $nForm.dedupKeepStrategy}
+                                {selectedKeepStrategyLabel}
+                            {:else}
+                                <span class="text-muted-foreground">Keep strategy</span>
+                            {/if}
+                        </Select.Trigger>
+                        <Select.Content>
+                            {#each KEEP_STRATEGIES as opt (opt.value)}
+                                <Select.Item value={opt.value} label={opt.label}>{opt.label}</Select.Item>
+                            {/each}
+                        </Select.Content>
+                    </Select.Root>
                 </SettingsRow>
 
                 <SettingsActions>

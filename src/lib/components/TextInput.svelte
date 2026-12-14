@@ -1,5 +1,8 @@
 <script lang="ts">
-    import { cn, inputBase } from "$lib/ds";
+    import { cn } from "$lib/ds/utils";
+
+    const inputBase =
+        "field-control field-entry w-full text-base leading-6 placeholder:text-muted-foreground disabled:cursor-not-allowed aria-invalid:bg-destructive/20 aria-invalid:placeholder:text-foreground lg:pointer-fine:text-label lg:pointer-fine:leading-5";
 
     type AutoComplete = HTMLInputElement["autocomplete"];
 

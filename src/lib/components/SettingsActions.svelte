@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
-    import { cn } from "$lib/ds";
+    import { cn } from "$lib/ds/utils";
 
     /**
      * The one in-section Settings save-footer language. Pure layout — it owns the
