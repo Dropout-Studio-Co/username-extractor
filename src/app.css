@@ -198,6 +198,14 @@
     [data-slot="dialog-close"] {
         @apply select-none;
     }
+
+    /* Stock field controls inherit their text color from the surface they sit on;
+       without this the focused value can render dark-on-dark. Pin it to the
+       foreground token so the typed/selected text stays readable in every state. */
+    [data-slot="input"]:focus-visible,
+    [data-slot="select-trigger"]:focus-visible {
+        color: var(--foreground);
+    }
 }
 
 html,

@@ -131,6 +131,9 @@
     const selectedModelLabel = $derived(
         modelOptions.find((opt) => opt.id === $cfForm.cloudflareModel)?.label ?? "Select a model"
     );
+    // Closed-trigger typeahead reads the `items` prop (bits-ui can't inspect items
+    // that aren't mounted), so mirror the option lists into its { value, label } shape.
+    const modelSelectItems = $derived(modelOptions.map((opt) => ({ value: opt.id, label: opt.label })));
     const selectedKeepStrategyLabel = $derived(
         KEEP_STRATEGIES.find((opt) => opt.value === $nForm.dedupKeepStrategy)?.label ?? "Keep strategy"
     );
@@ -338,7 +341,7 @@
                         placeholder={maskedCloudflareToken || "v1.0-…"}
                         autocomplete="off"
                         spellcheck="false"
-                        class="w-full"
+                        class="text-foreground focus-visible:text-foreground w-full"
                     />
                     <p class={cn(helperBase, "mt-2")}>
                         {#if cloudflareConnected}
@@ -359,7 +362,7 @@
                         placeholder="0123456789abcdef…"
                         autocomplete="off"
                         spellcheck="false"
-                        class="w-full"
+                        class="text-foreground focus-visible:text-foreground w-full"
                     />
                     <p class={cn(helperBase, "mt-2")}>
                         Found in the right sidebar of any account page in the Cloudflare dashboard.
@@ -378,17 +381,33 @@
                         >
                             <RefreshCw class={cn("size-4", refreshingModels && "animate-spin")} aria-hidden="true" />
                         </button>
-                        <Select.Root type="single" name="cloudflareModel" bind:value={$cfForm.cloudflareModel}>
-                            <Select.Trigger id="cf-model" class="w-full">
+                        <Select.Root
+                            type="single"
+                            name="cloudflareModel"
+                            items={modelSelectItems}
+                            bind:value={$cfForm.cloudflareModel}
+                        >
+                            <Select.Trigger
+                                id="cf-model"
+                                class="text-foreground data-placeholder:text-muted-foreground focus-visible:text-foreground min-w-0 flex-1"
+                            >
                                 {#if $cfForm.cloudflareModel}
-                                    {selectedModelLabel}
+                                    <span class="block min-w-0 truncate">{selectedModelLabel}</span>
                                 {:else}
                                     <span class="text-muted-foreground">Select a model</span>
                                 {/if}
                             </Select.Trigger>
-                            <Select.Content>
+                            <Select.Content
+                                class="w-(--bits-select-anchor-width) max-w-(--bits-select-content-available-width)"
+                            >
                                 {#each modelOptions as opt (opt.id)}
-                                    <Select.Item value={opt.id} label={opt.label}>{opt.label}</Select.Item>
+                                    <Select.Item
+                                        value={opt.id}
+                                        label={opt.label}
+                                        class="*:min-w-0 *:wrap-anywhere *:whitespace-normal pointer-coarse:min-h-11"
+                                    >
+                                        {opt.label}
+                                    </Select.Item>
                                 {/each}
                             </Select.Content>
                         </Select.Root>
@@ -575,17 +594,33 @@
                     hint="Which entry to keep when merging duplicate usernames in Notion."
                     htmlFor="dedupKeepStrategy"
                 >
-                    <Select.Root type="single" name="dedupKeepStrategy" bind:value={$nForm.dedupKeepStrategy}>
-                        <Select.Trigger id="dedupKeepStrategy" class="w-full">
+                    <Select.Root
+                        type="single"
+                        name="dedupKeepStrategy"
+                        items={KEEP_STRATEGIES}
+                        bind:value={$nForm.dedupKeepStrategy}
+                    >
+                        <Select.Trigger
+                            id="dedupKeepStrategy"
+                            class="text-foreground data-placeholder:text-muted-foreground focus-visible:text-foreground w-full min-w-0"
+                        >
                             {#if $nForm.dedupKeepStrategy}
-                                {selectedKeepStrategyLabel}
+                                <span class="block min-w-0 truncate">{selectedKeepStrategyLabel}</span>
                             {:else}
                                 <span class="text-muted-foreground">Keep strategy</span>
                             {/if}
                         </Select.Trigger>
-                        <Select.Content>
+                        <Select.Content
+                            class="w-(--bits-select-anchor-width) max-w-(--bits-select-content-available-width)"
+                        >
                             {#each KEEP_STRATEGIES as opt (opt.value)}
-                                <Select.Item value={opt.value} label={opt.label}>{opt.label}</Select.Item>
+                                <Select.Item
+                                    value={opt.value}
+                                    label={opt.label}
+                                    class="*:min-w-0 *:wrap-anywhere *:whitespace-normal pointer-coarse:min-h-11"
+                                >
+                                    {opt.label}
+                                </Select.Item>
                             {/each}
                         </Select.Content>
                     </Select.Root>

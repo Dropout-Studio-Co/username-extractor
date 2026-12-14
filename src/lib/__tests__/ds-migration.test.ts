@@ -16,7 +16,7 @@ const ROOT = process.cwd();
 const SRC = join(ROOT, "src");
 const VENDORED_DS = join(SRC, "lib", "ds");
 const UI = join(SRC, "lib", "components", "ui");
-const SCANNABLE = /\.(svelte|ts|js)$/;
+const SCANNABLE = /\.(svelte|ts|js|css)$/;
 
 function walk(dir: string, found: string[] = []): string[] {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
