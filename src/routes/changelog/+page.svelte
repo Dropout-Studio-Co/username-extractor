@@ -1,7 +1,7 @@
 <!--
     Public /changelog — a plain-language history of user-facing updates, sourced from
     CHANGELOG_ENTRIES ($lib/data/changelog). Mirrors the sibling tools' changelog
-    (day-zero / invoice-generator / order-processor): newest-first, grouped by date,
+    (invoice-generator / order-processor): newest-first, grouped by date,
     the newest day tagged "Latest". Absolute dates only — relative dates ("x days ago")
     would mismatch the SSR render and trip hydration. Reachable signed-out via the
     isPublicPath allowlist in hooks.server.ts; inherits the floating account controls + Footer
