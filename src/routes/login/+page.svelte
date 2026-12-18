@@ -4,7 +4,7 @@
     biometric). The $effect force-redirects if a session is already present on mount.
     Auth is optional — "Back to homepage" returns guests to the browsable app at `/`.
     Rendered without the AppBar/first-run wizard, but WITH the global Footer (see
-    +layout.svelte) — mirroring the sibling tools' login (day-zero / invoice-generator /
+    +layout.svelte) — mirroring the sibling tools' login (invoice-generator /
     order-processor), which all show the footer on their sign-in screen too.
 -->
 <script lang="ts">

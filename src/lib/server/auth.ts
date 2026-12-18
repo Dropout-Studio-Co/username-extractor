@@ -43,7 +43,7 @@ export const createAuth = (d1: D1Database, env: AuthEnv) => {
         }),
         baseURL: env.BETTER_AUTH_URL,
         // Auth routes use Better Auth's DEFAULT basePath (/api/auth) — identical to the sibling
-        // tools (day-zero / invoice-generator / order-processor). The derived OAuth callback is
+        // tools (invoice-generator / order-processor). The derived OAuth callback is
         // therefore {baseURL}/api/auth/callback/google, which MUST be registered as an Authorized
         // redirect URI in Google Console (https://username-extractor.dropoutstudio.co/api/auth/callback/google,
         // plus the localhost variants). No explicit basePath here ⇒ the browser client

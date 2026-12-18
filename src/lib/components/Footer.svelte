@@ -1,7 +1,7 @@
 <!--
     Global footer. Hairline top border, uppercase wide-tracked links per the
     Dropout editorial law; muted at rest, foreground on hover (fine pointers only).
-    1:1 parity with the sibling tools (day-zero / invoice-generator / order-processor):
+    1:1 parity with the sibling tools (invoice-generator / order-processor):
     same markup, links, and behavior. Aligns content to the shared --content-x gutter
     (same as the siblings + the rest of this app's chrome); the author is inlined since
     this tool carries no APP_CONFIG.

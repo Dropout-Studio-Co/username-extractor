@@ -3,7 +3,7 @@
  *
  * Color / type / space / motion-ease tokens come from the vendored Dropout
  * Design System (`src/lib/ds`) — the single source of visual truth, shared with
- * the sibling tools (day-zero, invoice-generator, order-processor). DS theme.css
+ * the sibling tools (invoice-generator, order-processor). DS theme.css
  * + brand.css supply the semantic palette, the editorial layer (signal /
  * ink-muted / hair), the type scale, the Google Sans fonts, radius, shadows, the
  * --motion-ease scale, the shell vars, the @custom-variant set, and the base
@@ -200,7 +200,7 @@
         overscroll-behavior: none;
     }
 
-    /* Match the sibling tools (order-processor / invoice-generator / day-zero): repeat-tap
+    /* Match the sibling tools (order-processor / invoice-generator): repeat-tap
        interactive chrome shouldn't flash a text selection on double-tap. Presentational only. */
     button,
     [role="button"]:not([aria-disabled="true"]),

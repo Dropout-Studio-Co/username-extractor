@@ -7,7 +7,7 @@
  * hashes, branch names, file paths, or engineering jargon. They are derived from
  * the git history but consolidated: chore/docs/style/refactor/merge noise is
  * dropped and related commits fold into one coherent, benefit-led entry. This
- * mirrors the sibling tools (day-zero / invoice-generator / order-processor).
+ * mirrors the sibling tools (invoice-generator / order-processor).
  *
  * INVARIANTS
  * ──────────

@@ -12,7 +12,7 @@
 
     const path = $derived(page.url.pathname);
     // /login drops the account chrome + first-run wizard (bare auth canvas) but KEEPS the global
-    // Footer — matching the sibling tools (day-zero / invoice-generator / order-processor), which
+    // Footer — matching the sibling tools (invoice-generator / order-processor), which
     // render their footer on every route, login included.
     const isLogin = $derived(path === "/login");
     // The shared wordmark hero + section tabs ride the three primary routes only. Drill-downs
