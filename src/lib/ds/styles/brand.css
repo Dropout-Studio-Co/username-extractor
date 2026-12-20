@@ -46,6 +46,9 @@
 	--radius-overlay: calc(var(--radius) + 0.125rem);
 	--radius-choice: var(--radius-small);
 	--radius-full: 9999px;
+	--concentric-inner: var(--radius-control);
+	--concentric-outer: var(--radius-surface);
+	--concentric-pad: 0px;
 	--pad: 1.125rem;
 	--maxw: 1560px;
 	--content-max: 1280px;
@@ -175,6 +178,8 @@
 	--radius-overlay: var(--radius-overlay);
 	--radius-choice: var(--radius-choice);
 	--radius-full: var(--radius-full);
+	--radius-concentric: calc(var(--concentric-inner) + var(--concentric-pad));
+	--radius-concentric-inner: max(0px, calc(var(--concentric-outer) - var(--concentric-pad)));
 	--duration-fast: var(--motion-fast);
 	--duration-base: var(--motion-base);
 	--duration-hover: var(--motion-hover);
@@ -437,6 +442,27 @@
 
 @utility section-block {
 	padding-block: var(--spacing-section);
+}
+
+@utility concentric-p-* {
+	--concentric-pad: --spacing(--value(number));
+	padding: var(--concentric-pad);
+}
+
+@utility concentric-inset-* {
+	--concentric-pad: --spacing(--value(number));
+}
+
+@utility concentric-body {
+	padding: var(--concentric-pad);
+}
+
+@utility concentric-inner-* {
+	--concentric-inner: --value(--radius-*);
+}
+
+@utility concentric-outer-* {
+	--concentric-outer: --value(--radius-*);
 }
 
 @utility surface-context {
