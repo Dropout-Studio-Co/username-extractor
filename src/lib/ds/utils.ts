@@ -1,10 +1,30 @@
 import { clsx, type ClassValue } from "clsx";
-import { extendTailwindMerge } from "tailwind-merge";
+import {
+	extendTailwindMerge,
+	validators,
+	type ConfigExtension,
+	type DefaultClassGroupIds,
+	type DefaultThemeGroupIds
+} from "tailwind-merge";
 
-export const twMergeConfig = {
+type ConcentricClassGroup =
+	"concentric-p" | "concentric-inset" | "concentric-body" | "concentric-inner" | "concentric-outer";
+
+export const twMergeConfig: ConfigExtension<
+	ConcentricClassGroup | DefaultClassGroupIds,
+	DefaultThemeGroupIds
+> = {
 	extend: {
 		theme: {
-			radius: ["small", "control", "surface", "overlay", "choice"],
+			radius: [
+				"small",
+				"control",
+				"surface",
+				"overlay",
+				"choice",
+				"concentric",
+				"concentric-inner"
+			],
 			leading: ["tight-custom", "heading", "body"],
 			ease: ["standard", "interaction", "emphasized", "decelerate"],
 			container: ["dialog", "table"],
@@ -30,12 +50,88 @@ export const twMergeConfig = {
 					]
 				}
 			],
-			duration: [{ duration: ["fast", "base", "hover", "slow", "editorial"] }]
+			duration: [{ duration: ["fast", "base", "hover", "slow", "editorial"] }],
+			"concentric-p": [{ "concentric-p": [validators.isNumber] }],
+			"concentric-inset": [{ "concentric-inset": [validators.isNumber] }],
+			"concentric-body": ["concentric-body"],
+			"concentric-inner": [
+				{
+					"concentric-inner": [
+						"xs",
+						"sm",
+						"md",
+						"lg",
+						"xl",
+						"2xl",
+						"3xl",
+						"4xl",
+						"choice",
+						"small",
+						"control",
+						"surface",
+						"overlay",
+						"full"
+					]
+				}
+			],
+			"concentric-outer": [
+				{
+					"concentric-outer": [
+						"xs",
+						"sm",
+						"md",
+						"lg",
+						"xl",
+						"2xl",
+						"3xl",
+						"4xl",
+						"choice",
+						"small",
+						"control",
+						"surface",
+						"overlay",
+						"full"
+					]
+				}
+			]
+		},
+		conflictingClassGroups: {
+			"concentric-p": [
+				"concentric-inset",
+				"concentric-body",
+				"p",
+				"px",
+				"py",
+				"ps",
+				"pe",
+				"pbs",
+				"pbe",
+				"pt",
+				"pr",
+				"pb",
+				"pl"
+			],
+			"concentric-inset": ["concentric-p"],
+			"concentric-body": [
+				"concentric-p",
+				"p",
+				"px",
+				"py",
+				"ps",
+				"pe",
+				"pbs",
+				"pbe",
+				"pt",
+				"pr",
+				"pb",
+				"pl"
+			],
+			p: ["concentric-p", "concentric-body"]
 		}
 	}
 };
 
-export const twMerge = extendTailwindMerge(twMergeConfig);
+export const twMerge = extendTailwindMerge<ConcentricClassGroup>(twMergeConfig);
 
 export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 

@@ -3,12 +3,12 @@
 	"kind": "dropout-ds-parity",
 	"mode": "full",
 	"sourceRepository": "https://github.com/Dropout-Studio-Co/ds-design-system.git",
-	"dsVersion": "4.0.0",
-	"canonicalCommit": "b45f09ba5ea265695642cd9c4bec4ae37a6e0c09",
+	"dsVersion": "4.1.0",
+	"canonicalCommit": "e9b8b672266d0f764f8920a92a902fba3e108ad7",
 	"sourceSubtree": "src/lib",
 	"destination": "src/lib/ds",
 	"fileCount": 11,
-	"treeSha256": "59212ba01708edb0d64ad9b5f56b9678bcb9d520e3bf4475fa2a51f8f056a75b",
+	"treeSha256": "ba585777955adda571c7ca0ca5f2bf70589d40df19bcf21192c020c934234395",
 	"files": [
 		{
 			"path": "signature/Cta.svelte",
@@ -47,8 +47,8 @@
 		},
 		{
 			"path": "styles/brand.css",
-			"bytes": 20927,
-			"sha256": "63a561217ac021ffa0063971ee61de5ef8744f225c3edeebbbb97e9a78b2ca0e"
+			"bytes": 21611,
+			"sha256": "0feb59116d9d208412ec8c924935467f50977b1d0d5e9827a07f564d2851f67e"
 		},
 		{
 			"path": "styles/theme.css",
@@ -62,8 +62,8 @@
 		},
 		{
 			"path": "utils.ts",
-			"bytes": 1439,
-			"sha256": "1c6fc9db5fe860e3dfb859f65ba80fda872f1a9f6af40e8e10ad953dcfa4c97b"
+			"bytes": 3019,
+			"sha256": "e57f4febcd7299f64d81100d5d0e3caedc7d4ec9f0625958f27b50dc3bc3340f"
 		}
 	]
 }

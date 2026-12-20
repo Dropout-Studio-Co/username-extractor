@@ -89,11 +89,11 @@ describe("DS 4.0.0 stylesheet wiring", () => {
         expect(imports.filter((specifier) => /tokens\.css$/.test(specifier))).toEqual([]);
     });
 
-    it("pins the vendored design system manifest to 4.0.0", () => {
+    it("pins the vendored design system manifest to 4.1.0", () => {
         const manifest = JSON.parse(
             readFileSync(join(ROOT, "vendor", "ds-design-system", "manifest.json"), "utf8")
         ) as { dsVersion: string; fileCount: number };
-        expect(manifest.dsVersion).toBe("4.0.0");
+        expect(manifest.dsVersion).toBe("4.1.0");
         expect(manifest.fileCount).toBe(11);
     });
 
