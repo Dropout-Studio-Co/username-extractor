@@ -4,7 +4,7 @@
 	"mode": "full",
 	"sourceRepository": "https://github.com/Dropout-Studio-Co/ds-design-system.git",
 	"dsVersion": "4.1.0",
-	"canonicalCommit": "e9b8b672266d0f764f8920a92a902fba3e108ad7",
+	"canonicalCommit": "3e8d03a221c1ada66b5758ead8134871ff6cdbb8",
 	"sourceSubtree": "src/lib",
 	"destination": "src/lib/ds",
 	"fileCount": 11,
